@@ -24,6 +24,30 @@
           "value": "这条恒等式用部件总出现次数与未加上横线的实际出现次数，表示任意正阈值下的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty overpartition has largest part zero and contributes zero to all three counts where used. At k = 1 the filter selects precisely the absent positive sizes through the largest part. At k > n the right-hand interval is empty.",
+        "correspondence": {
+          "conclusion": "The target gives the integer identity U_k(n) = T(n) - 2 times the sum of (-1)^(j-k) N_j(n) over the inclusive interval k through n. This finite sum answers the requested overpartition analogue.",
+          "correspondence": "The powerset of the positive support encodes each legal choice of first overlinings. The cardinality of the filtered interval from 1 through the largest size models the requested count. The formulas for the two right-hand statistics and the alternating sum match the fixed upstream statement.",
+          "definitions": "An overpartition is a partition with a chosen subset of its support. The statistic uses the inclusive largest size, total multiplicities, and all marking choices. The three integer-valued counts are the threshold count U, the total number of occurrences T, and the actual nonoverlined frequency N.",
+          "hypotheses": "The threshold k is a positive integer as in Theorem 2.9 and the target takes n in the natural numbers. Lean uses natural variables with hypothesis 0 < k, plus the empty overpartition convention at n = 0.",
+          "reviewer": "site-review-i4fs7_KO8e2a8HeWWmF7wI5LoW7tknj6ex6tGo-L3Q8",
+          "scope": "This target supplies the finite identity requested in Question 3, with authorship of the question credited to the paper and the answer credited to the fixed TrureTuring theorem. The companion parity, congruence, asymptotic and combinatorial-proof questions have separate coordinates.",
+          "source_statement": "Question 3 on p. 17 asks for a concise identity counting integers at most the largest part that appear fewer than k times across all overpartitions of n. The relevant positive-size interval and zero-multiplicity convention are set out in §2.4 on p. 8."
+        },
+        "dependencies": "The target uses Mathlib's native partitions, multiset part counts, finite powersets, inclusive intervals, and integer sums. The separately supplied proof imports the pinned TrureTuring module for the entire identity.",
+        "domains": "Natural numbers represent the total size, positive threshold, sizes and exponents. The lower bound 1 identifies the manuscript's positive integer sizes with the Lean natural interval. Counts are coerced to integers for signed arithmetic.",
+        "evidence": {
+          "audit_sha256": "88f6e12cbdb55015bf52f3a8c4b558db4d7439acf54e83b3a42f504a61dad2ad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "929efd008ca9b7580d64206abbd29ec96a1325d4ba525c0680093f6599bf150a"
+        },
+        "nonvacuity": "The quantified domain includes k = 1 and n = 1. For each positive n there is an underlying one-part partition of n with both choices of marking. The empty partition supplies an overpartition at n = 0.",
+        "preparer": "site-publication-6392168d3e3f9ef7c93bc1081bb784b81cb9bf63",
+        "reviewer": "site-review-i4fs7_KO8e2a8HeWWmF7wI5LoW7tknj6ex6tGo-L3Q8",
+        "source_sha256": "9026755d4cb0e8b06064f9e4e7b8a6f1b6e946bad1d2525b47e6ddc642e792c3",
+        "target_digest": "40f22ee7cc624a2db0402473015e5059ff27c1f6fd88f4bb212f8b5315f967dc"
+      },
       "source": {
         "authors": [
           "Subhash Chand Bhoria",
@@ -36,7 +60,7 @@
         "revision": "6392168d3e3f9ef7c93bc1081bb784b81cb9bf63",
         "sha256": "9026755d4cb0e8b06064f9e4e7b8a6f1b6e946bad1d2525b47e6ddc642e792c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40f22ee7cc624a2db0402473015e5059ff27c1f6fd88f4bb212f8b5315f967dc"
     }
   }

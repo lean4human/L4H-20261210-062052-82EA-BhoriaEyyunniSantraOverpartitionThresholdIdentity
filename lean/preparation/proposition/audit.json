@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty partition has a single marking choice, the empty set, and full marking is included whenever a support is present.",
+      "clause": "overpartitions",
+      "conclusion": "The sigma type provides the set of all overpartitions of n used by each aggregate in the frozen identity.",
+      "definitions": "A member of the powerset of the support selects exactly the first occurrence of each chosen positive size.",
+      "dependencies": "Nat.Partition, the support finset, and its powerset provide the native finite carrier used in the audited sums.",
+      "hypotheses": "The underlying multiset is the part multiset of a natural partition of n, and every legal marking choice is included.",
+      "nonvacuity": "A one-part partition of positive size admits both the empty marking and the marking of its one distinct size.",
+      "quantifiers": "For each n, the sum ranges over every underlying partition and every choice of overlined sizes in its support.",
+      "scope_and_credit": "The carrier implements the first-occurrence convention in §3, pp. 11–12, of Bhoria, Eyyunni, and Santra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty support has natural supremum zero, so its positive-size interval contains no eligible indices.",
+      "clause": "largest-part",
+      "conclusion": "The largest-part function gives the inclusive upper endpoint of the manuscript's positive-size interval.",
+      "definitions": "The supremum of the support of the underlying multiset in the natural numbers gives the largest size.",
+      "dependencies": "The target uses the support finset and its supremum in the natural order, including the bottom value zero.",
+      "hypotheses": "The underlying partition has positive part sizes, and marking leaves each size and the support unchanged.",
+      "nonvacuity": "A nonempty one-part partition of size n has largest part n under either available choice of marking.",
+      "quantifiers": "The largest part is determined for each overpartition, over every natural total size and every marking choice.",
+      "scope_and_credit": "The inclusive upper endpoint comes from §2.4 and Question 3, with an explicit empty-overpartition convention in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A size absent from the support has count zero, and a marked size still contributes its marked occurrence.",
+      "clause": "multiplicity",
+      "conclusion": "The count used in the strict threshold comparison is the multiplicity before removing any marked occurrence.",
+      "definitions": "The multiset count is the total number of occurrences of the size, including its first occurrence when overlined.",
+      "dependencies": "The count uses Nat.Partition.parts and Multiset.count on the underlying ordinary partition component.",
+      "hypotheses": "Each size in the interval is positive, and the optional first marking leaves the underlying multiplicity intact.",
+      "nonvacuity": "An overpartition of 1 with its sole part overlined has multiplicity one at size 1, witnessing the total-count convention.",
+      "quantifiers": "The definition applies to each overpartition o and every natural size r used in the threshold interval.",
+      "scope_and_credit": "The total multiplicity is the threshold convention of §2.4 applied to the overpartitions in Question 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty overpartition contributes zero, and the largest size qualifies whenever its total multiplicity is below k.",
+      "clause": "threshold-count",
+      "conclusion": "The integer-valued sum agrees with the requested number of qualifying positive sizes counted across all overpartitions.",
+      "definitions": "Finset.Icc 1 (besLargest o) supplies precisely the positive sizes through the largest part, which are counted after filtering.",
+      "dependencies": "The target filters a finite natural interval and coerces each cardinality to the integer codomain of the outer sum.",
+      "hypotheses": "The filter requires total multiplicity strictly below k, so zero multiplicity qualifies whenever the size lies in the interval.",
+      "nonvacuity": "A partition containing just the size 2 has missing size 1, which passes the threshold test for each positive k.",
+      "quantifiers": "For each positive k and each natural n the statistic sums once over every overpartition and filters its positive sizes.",
+      "scope_and_credit": "This is the count requested by Question 3, using the inclusive and zero-multiplicity interpretation in §2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition has multiset cardinality zero, and a marked first occurrence still contributes one to the cardinality.",
+      "clause": "total-occurrences",
+      "conclusion": "The resulting integer-valued aggregate is the T(n) term on the right-hand side of the frozen identity.",
+      "definitions": "The cardinality of the underlying multiset counts occurrences with repetition and includes overlined occurrences.",
+      "dependencies": "This statistic uses the multiset cardinality and the finite sum over the same carrier as the threshold count.",
+      "hypotheses": "The underlying parts of each summand form a partition of n, while the marking choice changes only the indexing object.",
+      "nonvacuity": "At n = 1 there are two overpartitions with one part each, and both contribute to the aggregate total.",
+      "quantifiers": "For every natural n the total sums the part count of each overpartition and includes each legal marking choice.",
+      "scope_and_credit": "The ordinary total part count appears in §2.4, while the overpartition total in the answer matches the pinned definition T.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absent size contributes zero, and an overlined size with several occurrences still contributes all its unmarked copies.",
+      "clause": "nonoverlined-frequency",
+      "conclusion": "The sum is the number of actual nonoverlined occurrences of size j appearing as N_j(n) in the identity.",
+      "definitions": "The total multiplicity of size j is reduced by an indicator equal to one exactly when that size carries a mark.",
+      "dependencies": "The term uses integer subtraction with the same marking set and multiplicity function used in the other frozen definitions.",
+      "hypotheses": "Membership in the marking subset implies membership in the support, so subtracting one corresponds to an actual occurrence.",
+      "nonvacuity": "For the two overpartitions of 1, the sole size contributes one when unmarked and zero when overlined.",
+      "quantifiers": "For each index j and natural total size n, the statistic sums over every overpartition of n.",
+      "scope_and_credit": "The count matches the fixed TrureTuring definition N. The archive credits Bal and Bhatnagar with earlier nonoverlined frequency ingredients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes n = 0 and permits thresholds greater than n, with the empty count and empty sum conventions.",
+      "clause": "domains",
+      "conclusion": "The proposition requests the identity at every positive k and every natural n, with the same argument order as the upstream result.",
+      "definitions": "The positive-integer threshold maps to a positive natural k, and the nonnegative size maps to a natural n.",
+      "dependencies": "The domain and the hypothesis use the ordinary natural-number order, with the equality in the integers.",
+      "hypotheses": "Positivity of k is the sole extra hypothesis. All legal marking choices are included by the finite carrier.",
+      "nonvacuity": "The conditions are jointly satisfiable, for example at k = 1 and n = 1, where legal marking choices exist.",
+      "quantifiers": "The declaration universally quantifies k and n as natural numbers and places the condition 0 < k before the equality.",
+      "scope_and_credit": "Theorem 2.9 states the positive-threshold condition. The manuscript and the upstream theorem explicitly include the empty input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k exceeds n the interval is empty. At n = 0 each admissible threshold has an empty interval and both counts vanish.",
+      "clause": "finite-identity",
+      "conclusion": "The equality in the integers subtracts twice the finite alternating sum from the total occurrence count, exactly as in the pinned theorem.",
+      "definitions": "The left side is the threshold count and the right side uses total part occurrences and actual nonoverlined frequencies.",
+      "dependencies": "The target uses integer sign, subtraction, and finite summation. The proof candidate supplies the direct pinned upstream theorem.",
+      "hypotheses": "The sign exponent is j minus k, which agrees with natural subtraction on the interval where j is at least k.",
+      "nonvacuity": "The domain contains nonempty overpartitions of positive sizes and allows k = 1, when the sum includes the first size.",
+      "quantifiers": "The single universal identity covers every natural n and every positive natural k, with j ranging inclusively from k through n.",
+      "scope_and_credit": "Question 3 asks for an identity. The specific alternating-sum answer is attributed to TrureTuring, and the submission proves the stated equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "929efd008ca9b7580d64206abbd29ec96a1325d4ba525c0680093f6599bf150a",
+  "repository": "lean4human/L4H-20261210-062052-82EA-BhoriaEyyunniSantraOverpartitionThresholdIdentity",
+  "reviewer_operation": "site-review-i4fs7_KO8e2a8HeWWmF7wI5LoW7tknj6ex6tGo-L3Q8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the full question on p. 17 through the positive-size and multiplicity convention in §2.4, the definition of overpartition in §3, and the threshold convention in Theorem 2.9. Each frozen clause covering the carrier, largest part, multiplicity, threshold count, total count, nonoverlined frequency, quantified domain, and final equality is linked to its exact README and Lean text. The answer supplied by the fixed TrureTuring declaration is a single identity for all positive thresholds. The added empty case and the adjacent independent questions have explicit scope.",
+  "source_digest": "9026755d4cb0e8b06064f9e4e7b8a6f1b6e946bad1d2525b47e6ddc642e792c3",
+  "target_id": "proposition"
+}

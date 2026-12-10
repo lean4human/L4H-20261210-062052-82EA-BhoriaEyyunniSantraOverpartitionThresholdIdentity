@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An overpartition of $n$ is a partition of $n$ in which the first occurrence of each part size may independently be overlined. Let $\\mathcal{O}_n$ be the set of all overpartitions of $n$.",
+      "id": "overpartitions",
+      "lean_fragment": "abbrev besOverpartition (n : ℕ) := Σ p : Nat.Partition n, ↥p.parts.toFinset.powerset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$L(o)$ its largest part",
+      "id": "largest-part",
+      "lean_fragment": "def besLargest {n : ℕ} (o : besOverpartition n) : ℕ :=\n  o.1.parts.toFinset.sup id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m_r(o)$ the total multiplicity of size $r$, including its overlined occurrence if present.",
+      "id": "multiplicity",
+      "lean_fragment": "def besMultiplicity {n : ℕ} (o : besOverpartition n) (r : ℕ) : ℕ :=\n  o.1.parts.count r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nU_k(n)=\\sum_{o\\in\\mathcal{O}_n}\\#\\{r\\in\\mathbb{Z}:1\\le r\\le L(o),\\ m_r(o)<k\\}.\n$$\nAbsent sizes in this interval count because their multiplicity is zero. Let $T(n)$ be the total number of part occurrences across $\\mathcal{O}_n$, and let",
+      "id": "threshold-count",
+      "lean_fragment": "noncomputable def besBelowThreshold (k n : ℕ) : ℤ :=\n  ∑ o : besOverpartition n,\n    (((Finset.Icc 1 (besLargest o)).filter (fun r => besMultiplicity o r < k)).card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T(n)$ be the total number of part occurrences across $\\mathcal{O}_n$",
+      "id": "total-occurrences",
+      "lean_fragment": "noncomputable def besTotalParts (n : ℕ) : ℤ :=\n  ∑ o : besOverpartition n, (o.1.parts.card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nN_j(n)=\\sum_{o\\in\\mathcal{O}_n}\\bigl(m_j(o)-\\mathbf{1}_{\\{j\\in S(o)\\}}\\bigr)\n$$\nbe the total number of nonoverlined occurrences of size $j$.",
+      "id": "nonoverlined-frequency",
+      "lean_fragment": "noncomputable def besNonoverlinedFrequency (j n : ℕ) : ℤ :=\n  ∑ o : besOverpartition n,\n    ((besMultiplicity o j : ℤ) - if j ∈ o.2.1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The threshold $k$ is a positive integer and $n$ is a nonnegative integer. Every legal choice of overlining is included.",
+      "id": "domains",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k n : ℕ), 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Question 3 asks for a concise overpartition analogue of Theorem 2.9. Prove the following finite identity, which gives such an analogue:\n$$\nU_k(n)=T(n)-2\\sum_{j=k}^n(-1)^{j-k}N_j(n).\n$$\nThe equality is in $\\mathbb{Z}$, with an empty sum when $k>n$. The target also includes $n=0$ using the empty overpartition convention.",
+      "id": "finite-identity",
+      "lean_fragment": "  ∀ (k n : ℕ), 0 < k →\n    besBelowThreshold k n =\n      besTotalParts n -\n        2 * ∑ j ∈ Finset.Icc k n, (-1 : ℤ) ^ (j - k) * besNonoverlinedFrequency j n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6392168d3e3f9ef7c93bc1081bb784b81cb9bf63",
+  "reading": {
+    "en": {
+      "contribution": "The fixed target expresses that count as the total number of part occurrences minus twice a finite alternating sum of nonoverlined frequencies. It covers every positive threshold and extends to size zero by using the empty overpartition.",
+      "credit": "Subhash Chand Bhoria, Pramod Eyyunni, and Subhrangsu Santra posed Question 3 in arXiv:2604.12557v1, §4, p. 17, and established the ordinary-partition Theorem 2.9 on p. 9. The displayed finite overpartition identity is supplied by the fixed TrureTuring declaration OverpartitionThreshold.result. The archive credits Bal and Bhatnagar with earlier overpartition decomposition and frequency results.",
+      "motivation": "Question 3 asks for an overpartition analogue of Theorem 2.9. The statistic counts positive sizes with total multiplicity below a given threshold, including sizes absent from an overpartition.",
+      "statement": "An overpartition of $n$ is a partition of $n$ in which the first occurrence of each part size may independently be overlined. Let $\\mathcal{O}_n$ be the set of all overpartitions of $n$. For $o\\in\\mathcal{O}_n$, let $S(o)$ be its set of overlined sizes, $L(o)$ its largest part, and $m_r(o)$ the total multiplicity of size $r$, including its overlined occurrence if present. Set $L(o)=0$ for the empty overpartition. For a positive integer $k$, define the threshold count\n$$\nU_k(n)=\\sum_{o\\in\\mathcal{O}_n}\\#\\{r\\in\\mathbb{Z}:1\\le r\\le L(o),\\ m_r(o)<k\\}.\n$$\nAbsent sizes in this interval count because their multiplicity is zero. Let $T(n)$ be the total number of part occurrences across $\\mathcal{O}_n$, and let\n$$\nN_j(n)=\\sum_{o\\in\\mathcal{O}_n}\\bigl(m_j(o)-\\mathbf{1}_{\\{j\\in S(o)\\}}\\bigr)\n$$\nbe the total number of nonoverlined occurrences of size $j$.\n\nQuestion 3 asks for a concise overpartition analogue of Theorem 2.9. Prove the following finite identity, which gives such an analogue:\n$$\nU_k(n)=T(n)-2\\sum_{j=k}^n(-1)^{j-k}N_j(n).\n$$\nThe equality is in $\\mathbb{Z}$, with an empty sum when $k>n$. The target also includes $n=0$ using the empty overpartition convention.",
+      "title": "Bhoria–Eyyunni–Santra Question 3 on the overpartition threshold identity"
+    },
+    "zh": {
+      "contribution": "冻结命题把这一计数写成全部部件的出现次数减去未加上横线的出现次数的有限交错和的两倍。公式覆盖所有正阈值，并以空超分拆约定纳入总大小为零的情形。",
+      "credit": "Subhash Chand Bhoria、Pramod Eyyunni 和 Subhrangsu Santra 在 arXiv:2604.12557v1 第 17 页提出问题 3，并在第 9 页证明普通分拆的定理 2.9。题面有限恒等式来自固定的 TrureTuring 声明 OverpartitionThreshold.result。题源档案把早先的超分拆分解和出现次数结果归于 Bal 和 Bhatnagar。",
+      "motivation": "原论文第 4 节问题 3 寻求定理 2.9 的超分拆类比。给定正阈值后，对每个超分拆计数总重数小于阈值的正部件大小，其中也包括区间内未出现的大小。",
+      "statement": "在 $n$ 的一个分拆中，每种部件大小的首次出现都可以独立选择是否加上横线，所得对象称为 $n$ 的超分拆。记 $\\mathcal{O}_n$ 为 $n$ 的所有超分拆。对 $o\\in\\mathcal{O}_n$，记 $S(o)$ 为加了上横线的部件大小的集合，$L(o)$ 为最大部件，$m_r(o)$ 为大小 $r$ 的总重数，包含加了上横线的那次出现（如果有）。规定空超分拆的 $L(o)=0$。对于正整数 $k$，定义阈值计数\n$$\nU_k(n)=\\sum_{o\\in\\mathcal{O}_n}\\#\\{r\\in\\mathbb{Z}:1\\le r\\le L(o),\\ m_r(o)<k\\}.\n$$\n区间内未出现的大小重数为零，因此也计入。记 $T(n)$ 为 $\\mathcal{O}_n$ 中所有部件的总出现次数，并记\n$$\nN_j(n)=\\sum_{o\\in\\mathcal{O}_n}\\bigl(m_j(o)-\\mathbf{1}_{\\{j\\in S(o)\\}}\\bigr)\n$$\n为其中大小 $j$ 未加上横线的总出现次数。\n\n原文问题 3 寻求定理 2.9 的简洁超分拆类比。证明下列有限恒等式，它给出了一个这样的类比：\n$$\nU_k(n)=T(n)-2\\sum_{j=k}^n(-1)^{j-k}N_j(n).\n$$\n等式在 $\\mathbb{Z}$ 中成立。当 $k>n$ 时，求和为空。本题目标也涵盖按空超分拆约定处理的 $n=0$。",
+      "title": "Bhoria–Eyyunni–Santra 问题 3：超分拆的阈值计数恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062052-82EA-BhoriaEyyunniSantraOverpartitionThresholdIdentity",
+  "review_scope": {
+    "boundary_cases": "The empty overpartition has largest part zero and contributes zero to all three counts where used. At k = 1 the filter selects precisely the absent positive sizes through the largest part. At k > n the right-hand interval is empty.",
+    "correspondence": {
+      "conclusion": "The target gives the integer identity U_k(n) = T(n) - 2 times the sum of (-1)^(j-k) N_j(n) over the inclusive interval k through n. This finite sum answers the requested overpartition analogue.",
+      "correspondence": "The powerset of the positive support encodes each legal choice of first overlinings. The cardinality of the filtered interval from 1 through the largest size models the requested count. The formulas for the two right-hand statistics and the alternating sum match the fixed upstream statement.",
+      "definitions": "An overpartition is a partition with a chosen subset of its support. The statistic uses the inclusive largest size, total multiplicities, and all marking choices. The three integer-valued counts are the threshold count U, the total number of occurrences T, and the actual nonoverlined frequency N.",
+      "hypotheses": "The threshold k is a positive integer as in Theorem 2.9 and the target takes n in the natural numbers. Lean uses natural variables with hypothesis 0 < k, plus the empty overpartition convention at n = 0.",
+      "reviewer": "site-review-i4fs7_KO8e2a8HeWWmF7wI5LoW7tknj6ex6tGo-L3Q8",
+      "scope": "This target supplies the finite identity requested in Question 3, with authorship of the question credited to the paper and the answer credited to the fixed TrureTuring theorem. The companion parity, congruence, asymptotic and combinatorial-proof questions have separate coordinates.",
+      "source_statement": "Question 3 on p. 17 asks for a concise identity counting integers at most the largest part that appear fewer than k times across all overpartitions of n. The relevant positive-size interval and zero-multiplicity convention are set out in §2.4 on p. 8."
+    },
+    "dependencies": "The target uses Mathlib's native partitions, multiset part counts, finite powersets, inclusive intervals, and integer sums. The separately supplied proof imports the pinned TrureTuring module for the entire identity.",
+    "domains": "Natural numbers represent the total size, positive threshold, sizes and exponents. The lower bound 1 identifies the manuscript's positive integer sizes with the Lean natural interval. Counts are coerced to integers for signed arithmetic.",
+    "nonvacuity": "The quantified domain includes k = 1 and n = 1. For each positive n there is an underlying one-part partition of n with both choices of marking. The empty partition supplies an overpartition at n = 0.",
+    "preparer": "site-publication-6392168d3e3f9ef7c93bc1081bb784b81cb9bf63",
+    "reviewer": "site-review-i4fs7_KO8e2a8HeWWmF7wI5LoW7tknj6ex6tGo-L3Q8",
+    "source_sha256": "9026755d4cb0e8b06064f9e4e7b8a6f1b6e946bad1d2525b47e6ddc642e792c3",
+    "target_digest": "40f22ee7cc624a2db0402473015e5059ff27c1f6fd88f4bb212f8b5315f967dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Subhash Chand Bhoria",
+      "Pramod Eyyunni",
+      "Subhrangsu Santra"
+    ],
+    "locator": "arXiv:2604.12557v1, §4, Question 3, printed and PDF p. 17. Compare §2.4 and Theorem 2.9, pp. 8–9, and the definition of overpartition in §3, pp. 11–12.",
+    "path": "README.md",
+    "prior_credit": "Bhoria, Eyyunni, and Santra posed Question 3 and proved the ordinary-partition Theorem 2.9. Bal and Bhatnagar, arXiv:2102.03486v2, §6, give earlier ingredients on overpartitions and nonoverlined frequencies. The fixed TrureTuring declaration gives the displayed finite-sum answer for every positive threshold, including the empty overpartition convention.",
+    "revision": "6392168d3e3f9ef7c93bc1081bb784b81cb9bf63",
+    "sha256": "9026755d4cb0e8b06064f9e4e7b8a6f1b6e946bad1d2525b47e6ddc642e792c3"
+  },
+  "source_digest": "9026755d4cb0e8b06064f9e4e7b8a6f1b6e946bad1d2525b47e6ddc642e792c3",
+  "sources": {
+    "README.md": {
+      "sha256": "9026755d4cb0e8b06064f9e4e7b8a6f1b6e946bad1d2525b47e6ddc642e792c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev besOverpartition (n : ℕ) := Σ p : Nat.Partition n, ↥p.parts.toFinset.powerset\n\ndef besMultiplicity {n : ℕ} (o : besOverpartition n) (r : ℕ) : ℕ :=\n  o.1.parts.count r\n\ndef besLargest {n : ℕ} (o : besOverpartition n) : ℕ :=\n  o.1.parts.toFinset.sup id\n\nnoncomputable def besBelowThreshold (k n : ℕ) : ℤ :=\n  ∑ o : besOverpartition n,\n    (((Finset.Icc 1 (besLargest o)).filter (fun r => besMultiplicity o r < k)).card : ℤ)\n\nnoncomputable def besTotalParts (n : ℕ) : ℤ :=\n  ∑ o : besOverpartition n, (o.1.parts.card : ℤ)\n\nnoncomputable def besNonoverlinedFrequency (j n : ℕ) : ℤ :=\n  ∑ o : besOverpartition n,\n    ((besMultiplicity o j : ℤ) - if j ∈ o.2.1 then 1 else 0)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k n : ℕ), 0 < k →\n    besBelowThreshold k n =\n      besTotalParts n -\n        2 * ∑ j ∈ Finset.Icc k n, (-1 : ℤ) ^ (j - k) * besNonoverlinedFrequency j n\n",
+    "state": "preparing",
+    "target_digest": "40f22ee7cc624a2db0402473015e5059ff27c1f6fd88f4bb212f8b5315f967dc"
+  },
+  "target_id": "proposition"
+}
